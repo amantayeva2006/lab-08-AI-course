@@ -17,7 +17,9 @@
 
 Replay would take one shop step and one Q update for every day already trained before reaching the next new day. Even with the same seed, replay depends on the original learning settings, shop rules, random streams, and update order. A change in any of those could turn the seed into a different training history. A checkpoint lets the program start from the saved stock and generator positions and do work proportional to the new days.
 
-At fee `200` and seed `7`, `evaluate` reported `days_trained` of `137` for the first checkpoint. After resuming, it reported `3000` days, a score of `5929.96036676438`, and regret of `135.51784792921444` tenge. The uninterrupted run printed the same evaluation, including `q_sha256` of `560f0993fd42ca802b53599e75a62b2303298bdcd49d640f14a44a7acae94d13`.
+At fee `200` and seed `7`, `evaluate` reported `days_trained` of `137` for the first checkpoint. After resuming, it reported `3000` days, a score of `5929.960366764378`, an optimum of `6065.478214693592`, and regret of `135.51784792921444` tenge. The uninterrupted run printed the same evaluation, including `q_sha256` of `560f0993fd42ca802b53599e75a62b2303298bdcd49d640f14a44a7acae94d13`. The checkpoint files also matched byte for byte.
+
+With the same fee and day budget, `compare` reported `n_seeds` of `3`. Mean regret was `983.2682699422103` tenge for the order-up-to sweep, `0.0` for value iteration, and `566.1801403258914` for Q-learning. Q-learning had a score standard deviation of `222.80583972877596` tenge across those seeds.
 
 ## 2. Tools and storage
 
@@ -42,4 +44,4 @@ Concurrent training jobs targeting the same output can each write a complete che
 
 ## 4. AI-use declaration
 
-OpenAI Codex ported the learner functions from my completed Lab 07 notebook, implemented the Lab 08 training loop, checkpoint handling and CLI, and wrote the tests, dependency pin, workflow, README, and this design draft. It ran the tests and the training and evaluation commands and transcribed their outputs for the evidence above. The course supplied `lab08_core.py`, which was kept as provided.
+OpenAI Codex ported the learner functions from my completed Lab 07 notebook, implemented the Lab 08 training loop, checkpoint handling and CLI, and wrote the tests, dependency pin, workflow, README, and this design draft. It ran the tests and the training, evaluation, and comparison commands and transcribed their outputs for the evidence above. The course supplied `lab08_core.py`, which was kept as provided.
